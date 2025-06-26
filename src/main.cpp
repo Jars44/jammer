@@ -8,16 +8,13 @@ SPIClass *sp = nullptr;
 //HSPI=SCK = 14, MISO = 12, MOSI = 13, CS = 15 , CE = 16
 //VSPI=SCK = 18, MISO =19, MOSI = 23 ,CS =21 ,CE = 22
 
-
 RF24 radio(22, 21, 16000000);  /// CAN SET SPI SPEED TO 16000000 BY DEFAULT ITS 10000000
 
 byte i = 45;  ///CHANNEL NRF NEEDS TO START  37-50 CHANNEL
 
 unsigned int flag = 0;
 
-
 ezButton toggleSwitch(33);
-
 
 void initSP() {
   sp = new SPIClass(VSPI);
@@ -35,8 +32,6 @@ void initSP() {
     radio.setCRCLength(RF24_CRC_DISABLED);
     radio.printPrettyDetails();
     radio.startConstCarrier(RF24_PA_MAX, i);  ////EDITED VALUES ON LIBRARY ....SET 5 BYTES PAYLOAD SIZE//REDUCE RF24_MAX TO RF24_HIGH OR LOW IF RF NOT STABLE
-
-
 
   } else {
     Serial.println("SP couldn't start !!!");
@@ -69,13 +64,8 @@ void one() {
 }
 
 /*YOU CAN DO RANDOM CHANNEL 
-
-
 radio.setChannel(random(79));
-
-
 */
-
 
 void setup(void) {
   esp_bt_controller_deinit();
@@ -86,15 +76,8 @@ void setup(void) {
   initSP();
 }
 
-
 void loop(void) {
-
   toggleSwitch.loop();  // MUST call the loop() function first
-
-
-
-
-
 
   /* if (toggleSwitch.isPressed())
     Serial.println("one");
@@ -102,7 +85,6 @@ void loop(void) {
     Serial.println("two");*/
 
   int state = toggleSwitch.getState();
-
 
   if (state == HIGH)
     two();
